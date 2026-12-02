@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef char ch;
 typedef signed s;
@@ -30,14 +31,15 @@ void readline(void) {
       break;
     (*p++) = x;
   }
-  (*p++) = '\0';
+  (*p++) = 0;
 }
 
 int main(void) {
-  const ch fname = "/tmp/untitled.txt";
-  FILE *f = fopen(fname, "r");
+  const ch fname[] = "/tmp/untitled.txt";
+  FILE *f = fopen(fname, "a");
   while (!feof(stdin)) {
     readline();
+    if (strlen(inbuf) > 1)
     fprintf(f, "%s\n", inbuf);
   }
   fclose(f);
